@@ -112,8 +112,8 @@ fn main() {
             println!("cargo:rustc-link-search=native={}/lib64", res.display());
         }
         // Emit the PC/SC dependency after aribb25 so --as-needed retains it.
-        if pc.probe("libpcsclite").is_err() {
-            panic!("libpcsclite not found.");
+        if pc.probe("libsobacas").is_err() {
+            panic!("libsobacas not found.");
         }
     } else if cx.os.as_deref() == Some("macos") {
         let res = prep_cmake(cx).build();
